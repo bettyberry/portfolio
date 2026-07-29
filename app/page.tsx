@@ -1,0 +1,170 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { SocialSidebar } from "@/components/SocialSidebar";
+import { useState, useEffect } from "react";
+
+const ROLES = ["FULL STACK SOFTWARE DEVELOPER", "ML ENTHUSIAST", "UI/UX DESIGNER"];
+
+export default function Home() {
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const textVariants = {
+    hidden: { y: 40, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1] as any,
+      },
+    },
+  };
+
+  const sectionVariants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: ['easeOut'] as any } },
+  };
+
+  const imageVariants = {
+    hidden: { opacity: 0, scale: 1.08 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 1.2,
+        ease: [0.16, 1, 0.3, 1] as any,
+      },
+    },
+  };
+
+  // Portrait image no longer has animated movement.
+
+  return (
+    <motion.section
+      className="relative w-full min-h-screen bg-[#050506] overflow-hidden flex flex-col justify-between"
+      variants={sectionVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      {/* Grid container */}
+      <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen w-full">
+        {/* Left Side: Content & Grid Background */}
+        <div className="relative flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 py-32 md:py-0 dot-grid overflow-hidden border-r border-white/5 bg-[#08080a]">
+          {/* Watermark outlined background text */}
+          <div className="select-none pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 text-[12vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.02]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.8)" }}>
+            ENGINEER
+          </div>
+
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="relative z-10 flex flex-col space-y-8"
+          >
+            <motion.div variants={textVariants} className="overflow-hidden h-5">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={ROLES[roleIndex]}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="block text-xs font-heading font-semibold tracking-[0.3em] text-[#a5b4fc]/80 uppercase"
+                >
+                  {ROLES[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </motion.div>
+
+            <motion.h1 
+              variants={textVariants}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-white leading-[0.9]"
+            >
+              BETELHEM <br className="hidden md:inline" />TEKLE
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              variants={textVariants}
+              className="text-sm sm:text-base text-[#94a3b8] max-w-md leading-relaxed font-sans"
+            >
+              Building scalable digital experiences with modern web technologies. Specialized in high-performance architectures and editorial UI design.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              variants={textVariants}
+              className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4"
+            >
+              <Link href="/projects" passHref>
+                <motion.button
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="px-8 py-3.5 bg-primary text-primary-foreground font-heading font-bold text-xs tracking-widest rounded-sm shadow-xl hover:opacity-90 transition-all duration-300 uppercase"
+                >
+                  VIEW PROJECTS
+                </motion.button>
+              </Link>
+              <a
+                href="/resume.pdf"
+                download
+                className="px-8 py-3.5 border border-white/20 hover:border-white/50 text-white font-heading font-bold text-xs tracking-widest rounded-sm transition-all duration-300 uppercase"
+              >
+                DOWNLOAD CV
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Right Side: Portrait Image */}
+        <div className="relative w-full h-[50vh] md:h-screen bg-black overflow-hidden flex items-center justify-center">
+          <motion.div
+            variants={imageVariants}
+            initial="hidden"
+            animate="visible"
+            className="relative w-full max-w-[560px] h-[74%] md:h-[80%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_28px_120px_rgba(0,0,0,0.25)]"
+          >
+            <div className="absolute inset-0">
+              <Image
+                src="/portrait.png"
+                alt="Betelhem Tekle Portrait"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+                className="grayscale brightness-90 contrast-110"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+          </motion.div>
+
+          {/* Floating Navigation Pill */}
+          <SocialSidebar />
+        </div>
+      </div>
+    </motion.section>
+  );
+}

@@ -1,0 +1,86 @@
+{
+  "personal": {
+    "name": "Betelhem Tekle",
+    "title": "Software Developer",
+    "email": "betelhemtekle2021@gmail.com",
+    "location": "Addis Ababa, Ethiopia",
+    "tagline": "Building scalable digital experiences with modern web technologies.",
+    "about": ""
+  },
+  "projects": [
+    {
+      "id": "irs",
+      "title": "Information Retrieval System",
+      "description": "Designed and developed an information retrieval system that improved search performance by 30% through optimized indexing and query processing techniques.",
+      "longDescription": "Built a responsive frontend that enhanced search usability and overall user experience.",
+      "image": "/projects/irs.png",
+      "tags": ["Next.js", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Search"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "attendance",
+      "title": "Student & Teacher Attendance Management System",
+      "description": "Developed a web-based attendance management system using Next.js and Tailwind CSS, integrating ID card scanning for real-time attendance tracking and automated teacher reporting.",
+      "longDescription": "",
+      "image": "/projects/attendance.png",
+      "tags": ["Next.js", "Tailwind CSS", "ID Card Scanning"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "collab-research",
+      "title": "Collaborative Research Management Platform",
+      "description": "Served as Frontend Developer and Machine Learning Engineer, building responsive user interfaces while developing a recommendation system that matches researchers based on expertise, research interests, and published work.",
+      "longDescription": "",
+      "image": "/projects/collab-research.png",
+      "tags": ["React", "Next.js", "AI", "Recommendation System"],
+      "liveUrl": "",
+      "githubUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Gobeze Consult",
+      "role": "Machine Learning Intern",
+      "duration": "07/2024 – 08/2024",
+      "location": "Addis Ababa, Ethiopia",
+      "achievements": [
+        "Fine tuned and optimized an Amharic Question Answering (QA) model, improving prediction accuracy by 80%.",
+        "Designed and implemented advanced tokenization strategies that enhanced language understanding and response quality.",
+        "Evaluated model performance using a curated benchmark dataset, achieving approximately 85% evaluation accuracy.",
+        "Collaborated with the development team to analyze model outputs and improve overall system reliability."
+      ],
+      "tech": []
+    },
+    {
+      "company": "Backos Technologies",
+      "role": "Full-Stack Developer",
+      "duration": "06/2025 – 08/2025",
+      "location": "Adama, Ethiopia",
+      "achievements": [
+        "Designed and developed a fullstack ecommerce platform supporting end to end manuscript browsing and purchasing.",
+        "Built a responsive, high performance frontend using Next.js, TypeScript, and Tailwind CSS, delivering an intuitive cross device user experience.",
+        "Developed secure and scalable RESTful APIs using Node.js, Express.js, MongoDB, and Mongoose."
+      ],
+      "tech": []
+    },
+    {
+      "company": "Revelo",
+      "role": "AI Trainer",
+      "duration": "03/2026 – 05/2026",
+      "achievements": [
+        "Evaluated and validated AI generated responses to improve model quality, factual accuracy, and consistency.",
+        "Identified model errors, documented failure patterns, and delivered detailed corrective feedback to support iterative model improvement.",
+        "Performed structured testing across diverse prompts to assess reasoning quality and adherence to evaluation guidelines."
+      ],
+      "tech": []
+    }
+  ],
+  "skills": {
+    "Frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Redux"],
+    "Backend": ["Node.js", "FastAPI", "NestJS", "GraphQL", "Python", "REST APIs"],
+    "AI & ML": ["Sentence Transformers", "FAISS", "Gemini API", "RAG Pipelines", "PyTorch"],
+    "DevOps & Cloud": ["Docker", "AWS", "Vercel", "CI/CD (GitHub Actions)", "PostgreSQL", "Redis"]
+  }
+}
