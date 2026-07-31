@@ -98,70 +98,71 @@ export default function Home() {
               </AnimatePresence>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               variants={textVariants}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-white leading-[0.9]"
             >
               BETELHEM <br className="hidden md:inline" />TEKLE
             </motion.h1>
 
-            {/* Description */}
             <motion.p
               variants={textVariants}
               className="text-sm sm:text-base text-[#94a3b8] max-w-md leading-relaxed font-sans"
             >
-              Building scalable digital experiences with modern web technologies. Specialized in high-performance architectures and editorial UI design.
+              Computer Science graduate building performant web applications with React, Next.js and AI-powered solutions that solve real-world problems.. Specialized in high performance architectures and editorial UI design.
             </motion.p>
-
             {/* CTAs */}
             <motion.div
               variants={textVariants}
-              className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-4"
+              className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-4"
             >
+              {/* Primary CTA */}
               <Link href="/projects" passHref>
                 <motion.button
-                  whileHover={{ scale: 1.04, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.04, y: -2, boxShadow: "0 0 32px rgba(139,92,246,0.35)" }}
+                  whileTap={{ scale: 0.97 }}
                   className="px-8 py-3.5 bg-primary text-primary-foreground font-heading font-bold text-xs tracking-widest rounded-sm shadow-xl hover:opacity-90 transition-all duration-300 uppercase"
                 >
                   VIEW PROJECTS
                 </motion.button>
               </Link>
-              <a
+              {/* Secondary CTA — intentionally smaller and quieter */}
+              <motion.a
                 href="/resume.pdf"
                 download
-                className="px-8 py-3.5 border border-white/20 hover:border-white/50 text-white font-heading font-bold text-xs tracking-widest rounded-sm transition-all duration-300 uppercase"
+                whileHover={{ scale: 1.03, borderColor: "rgba(255,255,255,0.55)" }}
+                whileTap={{ scale: 0.97 }}
+                className="px-5 py-2.5 border border-white/25 text-white/70 hover:text-white font-heading font-semibold text-[10px] tracking-widest rounded-sm transition-all duration-300 uppercase"
               >
-                DOWNLOAD CV
-              </a>
+                ↓ Download Resume
+              </motion.a>
             </motion.div>
           </motion.div>
         </div>
 
         {/* Right Side: Portrait Image */}
-        <div className="relative w-full h-[50vh] md:h-screen bg-black overflow-hidden flex items-center justify-center">
+        {/* overflow-visible: image clips itself; sidebar sits outside the card with space */}
+        <div className="relative w-full h-[50vh] md:h-screen bg-black flex items-center justify-center">
           <motion.div
             variants={imageVariants}
             initial="hidden"
             animate="visible"
-            className="relative w-full max-w-[560px] h-[74%] md:h-[80%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_28px_120px_rgba(0,0,0,0.25)]"
+            className="relative w-full max-w-[480px] h-[74%] md:h-[80%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_28px_120px_rgba(0,0,0,0.25)]"
           >
-            <div className="absolute inset-0">
-              <Image
-                src="/portrait.png"
-                alt="Betelhem Tekle Portrait"
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                style={{ objectFit: "cover", objectPosition: "center top" }}
-                className="grayscale brightness-90 contrast-110"
-              />
-            </div>
+            <Image
+              src="/portrait.png"
+              alt="Betelhem Tekle Portrait"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              style={{ objectFit: "cover", objectPosition: "center top" }}
+              className="grayscale brightness-90 contrast-110"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
           </motion.div>
 
-          {/* Floating Navigation Pill */}
+          {/* Social bar — sibling of the portrait card, flush right with clear gap */}
           <SocialSidebar />
         </div>
       </div>

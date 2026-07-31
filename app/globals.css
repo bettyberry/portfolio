@@ -3,36 +3,37 @@
 @theme {
   --color-background: #09090b;
   --color-foreground: #f4f4f5;
-  
+
   --color-card: #09090b;
   --color-card-foreground: #f4f4f5;
-  
+
   --color-popover: #09090b;
   --color-popover-foreground: #f4f4f5;
-  
-  --color-primary: #a5b4fc; /* Lavender/periwinkle primary */
+
+  --color-primary: #a5b4fc;
+  /* Lavender/periwinkle primary */
   --color-primary-foreground: #09090b;
-  
+
   --color-secondary: #27272a;
   --color-secondary-foreground: #f4f4f5;
-  
+
   --color-muted: #71717a;
   --color-muted-foreground: #a1a1aa;
-  
+
   --color-accent: #27272a;
   --color-accent-foreground: #f4f4f5;
-  
+
   --color-destructive: #ef4444;
   --color-destructive-foreground: #f4f4f5;
-  
+
   --color-border: #27272a;
   --color-input: #27272a;
   --color-ring: #d4d4d8;
-  
+
   --font-sans: var(--font-inter), sans-serif;
   --font-heading: var(--font-space), sans-serif;
   --font-mono: var(--font-mono), monospace;
-  
+
   --radius-lg: 0.5rem;
   --radius-md: calc(0.5rem - 2px);
   --radius-sm: calc(0.5rem - 4px);
@@ -51,7 +52,7 @@
 /* Custom styles for grid pattern background */
 .dot-grid {
   background-size: 24px 24px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
@@ -60,6 +61,7 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -67,10 +69,10 @@
 
 /* Image blend styling to match the reference fade to black */
 .portrait-blend {
-  mask-image: linear-gradient(to right, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%),
-              linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%),
-                      linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0) 100%);
 }
 
 body {

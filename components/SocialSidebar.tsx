@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mail, FileText } from 'lucide-react';
-// import Link from 'next/link';
 
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
@@ -24,53 +23,57 @@ const TwitterIcon = () => (
   </svg>
 );
 
-export const SocialSidebar = () => {
-  const icons = [
-    { icon: <GithubIcon />, label: 'GitHub', href: 'https://github.com/bettyberry' },
-    { icon: <LinkedinIcon />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/betelhem-tekle-0717b4248/' },
-    { icon: <TwitterIcon />, label: 'Twitter', href: 'https://twitter.com/betelhem' },
-    { icon: <Mail size={18} />, label: 'Email', href: 'mailto:betelhemtekle2021@gmail.com' },
-    { icon: <FileText size={18} />, label: 'Resume', href: '/Betelhem_Tekle_CV.pdf' },
-  ];
+const icons = [
+  { icon: <GithubIcon />, label: 'GitHub', href: 'https://github.com/bettyberry' },
+  { icon: <LinkedinIcon />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/betelhem-tekle-0717b4248/' },
+  { icon: <TwitterIcon />, label: 'Twitter', href: 'https://twitter.com/betelhem' },
+  { icon: <Mail size={15} />, label: 'Email', href: 'mailto:betelhemtekle2021@gmail.com' },
+  { icon: <FileText size={15} />, label: 'Resume', href: '/Betelhem_Tekle_CV.pdf' },
+];
 
-  const iconVariants = {
-    hidden: { opacity: 0, y: 8 },
-    visible: { opacity: 1, y: 0 },
-  };
+/**
+ * Vertical social pill — sits on the right inner edge of the portrait card,
+ * vertically centred. Tooltips appear to the left so they never overflow the viewport.
+ */
+export const SocialSidebar = () => (
+  <motion.div
+    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1 px-2 py-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-xl"
+    initial={{ opacity: 0, x: 16 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+  >
+    {/* "Connect" rotated label at the top */}
+    <span
+      className="mb-1 text-[7px] tracking-[0.25em] uppercase font-heading text-white/20 select-none"
+      style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+    >
+      Connect
+    </span>
 
-  return (
-    <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 hidden md:block overflow-visible">
-      <motion.div
-        className="flex flex-col items-center space-y-6 py-6 px-3 bg-black/40 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl overflow-visible"
-        initial={{ opacity: 0, x: 20 }}
+    {/* Divider */}
+    <span className="w-px h-4 bg-white/10 mb-1" />
+
+    {icons.map((item, i) => (
+      <motion.a
+        key={i}
+        href={item.href}
+        aria-label={item.label}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative flex items-center justify-center w-8 h-8 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200"
+        whileHover={{ scale: 1.15, x: -2 }}
+        whileTap={{ scale: 0.95 }}
+        initial={{ opacity: 0, x: 8 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
+        transition={{ delay: 1 + i * 0.07, duration: 0.35 }}
       >
-        {icons.map((item, index) => (
-          <motion.div
-            key={index}
-            variants={iconVariants}
-            initial="hidden"
-            animate="visible"
-            transition={{ duration: 0.45, delay: 0.4 + index * 0.08 }}
-            whileHover={{ y: -2, scale: 1.05 }}
-            className="w-full"
-          >
-            <a
-              href={item.href}
-              aria-label={item.label}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex items-center justify-center p-2.5 text-muted-foreground hover:text-white transition-colors duration-300 rounded-full hover:bg-white/5 overflow-visible"
-            >
-              {item.icon}
-              <span className="absolute right-full mr-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 -translate-x-full group-hover:translate-x-0 transition-all duration-200 origin-right bg-black/80 border border-white/10 text-[10px] tracking-widest uppercase font-heading text-white py-1 px-3 rounded-sm whitespace-nowrap pointer-events-none z-50">
-                {item.label}
-              </span>
-            </a>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  );
-};
+        {item.icon}
+
+        {/* Tooltip — appears to the left */}
+        <span className="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/90 border border-white/10 text-[9px] tracking-widest uppercase font-heading text-white py-1 px-2 rounded-sm whitespace-nowrap z-50">
+          {item.label}
+        </span>
+      </motion.a>
+    ))}
+  </motion.div>
+);

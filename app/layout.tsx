@@ -1,5 +1,4 @@
 import '@/app/globals.css';
-import { ThemeProvider } from 'next-themes';
 import { Metadata } from 'next';
 import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
@@ -49,10 +48,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background text-foreground antialiased font-sans">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-        </ThemeProvider>
+        <Navbar />
+        <main className="min-h-screen">{children}</main>
       </body>
     </html>
   );

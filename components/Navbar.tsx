@@ -1,10 +1,8 @@
 "use client";
 
 import Link from 'next/link';
-import { useTheme } from 'next-themes';
-import { Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const navItems = [
   { name: 'HOME', href: '/' },
@@ -15,15 +13,13 @@ const navItems = [
 ];
 
 export const Navbar = () => {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
-  // Avoid hydration mismatch by waiting for mount
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  // Determine the active nav item (exact match for /, prefix match for others)
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
+  };
 
   return (
     <motion.nav
@@ -39,28 +35,34 @@ export const Navbar = () => {
 
       {/* Center Navigation Links */}
       <ul className="hidden md:flex space-x-10 text-xs font-heading font-medium tracking-widest text-[#a1a1aa]">
-        {navItems.map((item) => (
-          <li key={item.name}>
-            <Link
-              href={item.href}
-              className="hover:text-white transition-colors duration-300"
-            >
-              {item.name}
-            </Link>
-          </li>
-        ))}
+        {navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li key={item.name} className="relative">
+              <Link
+                href={item.href}
+                className={`relative block py-1 transition-colors duration-300 ${
+                  active ? 'text-white' : 'hover:text-white/80'
+                }`}
+              >
+                {item.name}
+
+                {/* Animated sliding underline — shared layoutId makes it glide between items */}
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-primary"
+                    transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                  />
+                )}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
 
       {/* Right Actions */}
       <div className="flex items-center space-x-6">
-        <button
-          onClick={toggleTheme}
-          aria-label="Toggle theme"
-          className="p-2 rounded-full hover:bg-white/5 transition-colors text-[#a1a1aa] hover:text-white"
-        >
-          <span className="sr-only">Toggle theme</span>
-          {mounted && (theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />)}
-        </button>
         <Link href="/contact" passHref>
           <motion.button
             whileHover={{ scale: 1.03 }}
