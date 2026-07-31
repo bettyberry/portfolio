@@ -68,7 +68,6 @@ export default function Home() {
       initial="hidden"
       animate="visible"
     >
-      {/* Grid container */}
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen w-full">
         {/* Left Side: Content & Grid Background */}
         <div className="relative flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 py-32 md:py-0 dot-grid overflow-hidden border-r border-white/5 bg-[#08080a]">
