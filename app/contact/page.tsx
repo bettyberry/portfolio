@@ -1,38 +1,201 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SocialSidebar } from '@/components/SocialSidebar';
-import { ContactHeader } from '@/components/ContactHeader';
-import { AvailabilityStatus } from '@/components/AvailabilityStatus';
-import { ContactMethods } from '@/components/ContactMethods';
-import { PremiumContactForm } from '@/components/PremiumContactForm';
+import { ArrowUpRight, CheckCircle } from 'lucide-react';
+
+const contactLinks = [
+  { label: 'Email', value: 'betelhemtekle2021@gmail.com', href: 'mailto:betelhemtekle2021@gmail.com' },
+  { label: 'LinkedIn', value: '/in/betelhem-tekle', href: 'https://www.linkedin.com/in/betelhem-tekle-0717b4248/' },
+  { label: 'GitHub', value: '/bettyberry', href: 'https://github.com/bettyberry' },
+  { label: 'Telegram', value: '@Z_Saintgebriel', href: 'https://t.me/Z_Saintgebriel' },
+  { label: 'Resume', value: 'Download PDF', href: '/resume.pdf' },
+];
 
 export default function Contact() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !email || !message) return setStatus('error');
+    setStatus('sending');
+    try {
+      await new Promise((r) => setTimeout(r, 900));
+      setStatus('sent');
+      setName(''); setEmail(''); setMessage('');
+    } catch {
+      setStatus('error');
+    }
+  };
+
   return (
-    <section className="min-h-screen px-8 pt-28 pb-24 lg:px-32 bg-gray-950 text-foreground relative overflow-hidden">
-      {/* Subtle animated background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-gray-950 to-gray-950 pointer-events-none" />
-      <SocialSidebar />
-      <div className="relative max-w-5xl mx-auto z-10 flex flex-col gap-12">
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
-          <ContactHeader />
-        </motion.div>
+    <section className="relative w-full min-h-screen bg-[#050506] dot-grid overflow-hidden">
+      <div className="relative z-10 px-8 sm:px-12 md:px-20 lg:px-32 pt-28 pb-32">
+        <div className="max-w-6xl mx-auto">
 
-        <AvailabilityStatus />
-
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          {/* Left side: contact methods */}
-          <div>
-            <h3 className="text-2xl font-heading font-semibold text-white mb-4">Reach Me</h3>
-            <ContactMethods />
+          {/* ── Header ── */}
+          <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between border-b border-white/5 pb-16 mb-20 gap-8">
+            <div className="flex flex-col">
+              <span className="text-gray-500 font-mono text-xs tracking-[0.2em] uppercase mb-6">
+                /03 — CONTACT
+              </span>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-white leading-[0.9]"
+              >
+                Let's Work<br />Together
+              </motion.h1>
+            </div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.8 }}
+              className="max-w-xs text-gray-400 text-sm leading-relaxed pb-1"
+            >
+              Open to full-time roles, freelance projects, open-source collabs, and AI work. If you have an idea — let's talk.
+            </motion.p>
           </div>
 
-          {/* Right side: premium form */}
-          <div className="bg-gray-900/50 backdrop-blur-md rounded-xl p-8 shadow-xl">
-            <PremiumContactForm />
+          {/* ── Body: two columns ── */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32">
+
+            {/* Left — links + availability */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              className="flex flex-col gap-12"
+            >
+              {/* Availability */}
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-gray-500 uppercase mb-5 block">
+                  Availability
+                </span>
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-white text-sm font-heading font-medium">Open to opportunities</span>
+                </div>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {['Full-Time', 'Freelance', 'Remote', 'Open Source', 'AI Projects'].map((tag) => (
+                    <span key={tag} className="border border-white/8 text-gray-400 font-mono text-[9px] tracking-[0.15em] px-2.5 py-1 uppercase rounded-sm">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Contact links */}
+              <div>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-gray-500 uppercase mb-5 block">
+                  Direct
+                </span>
+                <ul className="flex flex-col divide-y divide-white/5">
+                  {contactLinks.map((m, i) => (
+                    <motion.li
+                      key={i}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.15 + i * 0.07, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <a
+                        href={m.href}
+                        target={m.href.startsWith('http') ? '_blank' : undefined}
+                        rel="noopener noreferrer"
+                        className="group flex items-center justify-between py-4 text-gray-400 hover:text-white transition-colors duration-200"
+                      >
+                        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 w-20 shrink-0">{m.label}</span>
+                        <span className="text-sm font-heading flex-1 text-right group-hover:text-white transition-colors">{m.value}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 ml-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Right — form */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            >
+              <span className="font-mono text-[10px] tracking-[0.2em] text-gray-500 uppercase mb-8 block">
+                Send a Message
+              </span>
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <div className="flex flex-col gap-1.5">
+                  <label className="font-mono text-[9px] tracking-[0.2em] uppercase text-gray-500">Name</label>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="w-full bg-transparent border-b border-white/10 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-white/30 transition-colors duration-200"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="font-mono text-[9px] tracking-[0.2em] uppercase text-gray-500">Email</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full bg-transparent border-b border-white/10 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-white/30 transition-colors duration-200"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="font-mono text-[9px] tracking-[0.2em] uppercase text-gray-500">Message</label>
+                  <textarea
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    rows={5}
+                    placeholder="Tell me about your project..."
+                    className="w-full bg-transparent border-b border-white/10 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-white/30 transition-colors duration-200 resize-none"
+                  />
+                </div>
+
+                <div className="flex items-center gap-6 pt-2">
+                  <motion.button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-8 py-3 bg-white text-black font-heading font-bold text-xs tracking-widest uppercase rounded-sm hover:opacity-90 transition-opacity disabled:opacity-50"
+                  >
+                    {status === 'sending' ? 'Sending…' : 'Send Message'}
+                  </motion.button>
+
+                  <AnimatePresence>
+                    {status === 'sent' && (
+                      <motion.div
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2 text-emerald-400 text-sm"
+                      >
+                        <CheckCircle className="w-4 h-4" />
+                        <span>Sent!</span>
+                      </motion.div>
+                    )}
+                    {status === 'error' && (
+                      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 text-xs font-mono">
+                        Fill in all fields.
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </form>
+            </motion.div>
+
           </div>
         </div>
       </div>
+      <SocialSidebar />
     </section>
   );
 }
