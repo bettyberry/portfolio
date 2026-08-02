@@ -23,7 +23,7 @@ export const Navbar = () => {
 
   return (
     <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-6 bg-transparent"
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-6 bg-[#050506] border-b border-white/5"
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}

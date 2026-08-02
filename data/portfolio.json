@@ -41,9 +41,29 @@
   ],
   "experience": [
     {
+      "company": "Backos Technologies",
+      "role": "Full-Stack Developer",
+      "duration": "06/2025\n08/2025",
+      "type": "FULL-TIME",
+      "location": "Adama, Ethiopia",
+      "achievements": [
+        "Designed and developed a fullstack ecommerce platform supporting end-to-end manuscript browsing and purchasing",
+        "Built a responsive, high-performance frontend using Next.js, TypeScript, and Tailwind CSS",
+        "Developed secure and scalable RESTful APIs using Node.js, Express.js, MongoDB, and Mongoose"
+      ],
+      "tech": ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "NODE.JS", "EXPRESS.JS", "MONGODB", "MONGOOSE"],
+      "stats": [
+        { "value": "1", "label": "PLATFORM\nBUILT" },
+        { "value": "E2E", "label": "ECOMMERCE\nFLOW" },
+        { "value": "REST", "label": "API\nDESIGN" },
+        { "value": "Cross", "label": "DEVICE\nSUPPORT" }
+      ]
+    },
+    {
       "company": "Gobeze Consult",
       "role": "Machine Learning Intern",
-      "duration": "07/2024 – 08/2024",
+      "duration": "07/2024\n08/2024",
+      "type": "INTERNSHIP",
       "location": "Addis Ababa, Ethiopia",
       "achievements": [
         "Fine tuned and optimized an Amharic Question Answering (QA) model, improving prediction accuracy by 80%.",
@@ -51,30 +71,24 @@
         "Evaluated model performance using a curated benchmark dataset, achieving approximately 85% evaluation accuracy.",
         "Collaborated with the development team to analyze model outputs and improve overall system reliability."
       ],
-      "tech": []
-    },
-    {
-      "company": "Backos Technologies",
-      "role": "Full-Stack Developer",
-      "duration": "06/2025 – 08/2025",
-      "location": "Adama, Ethiopia",
-      "achievements": [
-        "Designed and developed a fullstack ecommerce platform supporting end to end manuscript browsing and purchasing.",
-        "Built a responsive, high performance frontend using Next.js, TypeScript, and Tailwind CSS, delivering an intuitive cross device user experience.",
-        "Developed secure and scalable RESTful APIs using Node.js, Express.js, MongoDB, and Mongoose."
-      ],
-      "tech": []
+      "tech": ["PYTHON", "PYTORCH", "HUGGINGFACE", "TRANSFORMERS"],
+      "stats": [
+        { "value": "80%", "label": "ACCURACY\nIMPROVED" },
+        { "value": "85%", "label": "EVALUATION\nACCURACY" }
+      ]
     },
     {
       "company": "Revelo",
       "role": "AI Trainer",
-      "duration": "03/2026 – 05/2026",
+      "duration": "03/2026\n05/2026",
+      "type": "CONTRACT",
       "achievements": [
         "Evaluated and validated AI generated responses to improve model quality, factual accuracy, and consistency.",
         "Identified model errors, documented failure patterns, and delivered detailed corrective feedback to support iterative model improvement.",
         "Performed structured testing across diverse prompts to assess reasoning quality and adherence to evaluation guidelines."
       ],
-      "tech": []
+      "tech": ["AI EVALUATION", "RLHF", "DATA ANNOTATION"],
+      "stats": []
     }
   ],
   "skills": {

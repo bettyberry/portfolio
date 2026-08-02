@@ -21,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+
 export const metadata: Metadata = {
   title: 'Betelhem Tekle – Junior Developer',
   description: 'Premium developer portfolio showcasing high-performance architectures and editorial UI design.',
@@ -42,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
+      <html
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth`}
       suppressHydrationWarning

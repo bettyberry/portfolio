@@ -9,7 +9,7 @@ export default function Projects() {
   const projects = data.projects;
 
   return (
-    <section className="min-h-screen px-6 py-20 lg:px-28 bg-background text-foreground">
+    <section className="min-h-screen px-6 pt-28 pb-20 lg:px-28 bg-background text-foreground">
       <SocialSidebar />
       <div className="max-w-7xl mx-auto">
         <motion.header initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
