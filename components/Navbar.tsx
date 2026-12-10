@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
@@ -23,14 +24,22 @@ export const Navbar = () => {
 
   return (
     <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-12 py-6 bg-[#050506] border-b border-white/5"
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-12 py-4 bg-[#050506] border-b border-white/5"
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* Brand logo */}
-      <Link href="/" className="text-lg font-heading font-bold tracking-widest text-white hover:opacity-80 transition-opacity">
-        BT
+      <Link href="/" className="flex items-center shrink-0 hover:brightness-110 transition-all" aria-label="Betelhem Tekle Home">
+        <Image
+          src="/logo.png"
+          alt="BT Logo"
+          width={56}
+          height={56}
+          priority
+          unoptimized
+          className="h-12 w-12 shrink-0 object-contain contrast-125 brightness-105 mix-blend-screen"
+        />
       </Link>
 
       {/* Center Navigation Links */}
@@ -41,9 +50,8 @@ export const Navbar = () => {
             <li key={item.name} className="relative">
               <Link
                 href={item.href}
-                className={`relative block py-1 transition-colors duration-300 ${
-                  active ? 'text-white' : 'hover:text-white/80'
-                }`}
+                className={`relative block py-1 transition-colors duration-300 ${active ? 'text-white' : 'hover:text-white/80'
+                  }`}
               >
                 {item.name}
 

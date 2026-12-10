@@ -64,30 +64,30 @@ export default function About() {
   };
 
   return (
-    <section className="relative min-h-screen w-full bg-[#050506] text-[#f4f4f5] overflow-hidden flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 py-32 md:py-0 dot-grid">
+    <section className="relative min-h-screen w-full bg-[#050506] text-[#f4f4f5] overflow-x-hidden flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 pt-24 pb-10 md:pt-24 md:pb-6 dot-grid">
       {/* Background ambient radial highlights */}
       <div className="pointer-events-none absolute left-1/3 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#a5b4fc]/[0.02] blur-[150px] rounded-full" />
       <div className="pointer-events-none absolute right-1/4 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-purple-500/[0.015] blur-[120px] rounded-full" />
 
       {/* Outlined Watermark Title */}
-      <div className="select-none pointer-events-none absolute left-12 top-16 text-[9vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.012]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.7)" }}>
+      <div className="select-none pointer-events-none absolute left-12 top-24 text-[9vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.012]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.7)" }}>
         BRAND
       </div>
 
       <SocialSidebar />
 
-      <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
+      <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
 
         {/* Left Column: Brand details & Professional statement */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-7 space-y-6"
+          className="md:col-span-7 space-y-4 lg:space-y-5"
         >
 
 
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-heading font-extrabold tracking-tight text-white leading-[0.95]">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight text-white leading-[0.95]">
             BETELHEM <br />
             <span className="bg-gradient-to-r from-[#a5b4fc] via-[#c7d2fe] to-white bg-clip-text text-transparent">TEKLE</span>
           </h1>
@@ -104,7 +104,7 @@ export default function About() {
           </div>
 
           {/* Impact Statement communicating passion, products, and AI */}
-          <div className="space-y-4 text-[#94a3b8] max-w-xl text-sm sm:text-base leading-relaxed font-sans">
+          <div className="space-y-3 text-[#94a3b8] max-w-xl text-sm leading-relaxed font-sans">
             <p>
               I am a Software developer driven by a genuine passion for software engineering the art of turning complex logical problems into intuitive digital products. I specialize in building modern, scalable web applications and integrated AI-powered solutions.
             </p>
@@ -119,29 +119,39 @@ export default function About() {
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="md:col-span-5 w-full space-y-6"
+          className="md:col-span-5 w-full space-y-4"
         >
           {/* Portrait Image */}
           <motion.div
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="relative w-full aspect-square max-w-[280px] mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.4)]"
+            className="relative w-44 h-44 lg:w-52 lg:h-52 mx-auto"
           >
-            <Image
-              src="/portrait.png"
-              alt="Betelhem Tekle Portrait"
-              fill
-              sizes="(max-width: 768px) 100vw, 40vw"
-              style={{ objectFit: 'cover', objectPosition: 'center top' }}
-              className="grayscale brightness-90 contrast-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#050506]/80 to-transparent pointer-events-none" />
+            <div className="pointer-events-none absolute -inset-2 rounded-2xl bg-[#a5b4fc]/25 blur-xl" />
+            <div
+              className="relative w-full h-full rounded-2xl overflow-hidden border border-[#a5b4fc]/75"
+              style={{
+                boxShadow:
+                  '0 0 20px rgba(165, 180, 252, 0.45), 0 0 50px rgba(165, 180, 252, 0.22), 0 24px 80px rgba(0, 0, 0, 0.45)',
+              }}
+            >
+              <Image
+                src="/portrait.png"
+                alt="Betelhem Tekle Portrait"
+                fill
+                sizes="(max-width: 768px) 100vw, 40vw"
+                style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                className="grayscale brightness-90 contrast-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#050506]/80 to-transparent pointer-events-none" />
+              <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-[#c7d2fe]/40" />
+            </div>
           </motion.div>
           <div className="w-full bg-[#08080a] border border-white/5 rounded-lg overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.5)] font-mono text-[11px] sm:text-xs">
             {/* Console Chrome Header */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#0b0b0e] border-b border-white/5">
+            <div className="flex items-center justify-between px-4 py-2 bg-[#0b0b0e] border-b border-white/5">
               <div className="flex items-center space-x-1.5">
                 <div className="w-2 h-2 rounded-full bg-[#ef4444]/70" />
                 <div className="w-2 h-2 rounded-full bg-[#f59e0b]/70" />
@@ -159,7 +169,7 @@ export default function About() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-2 text-[10px] font-mono border-r border-white/5 transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === tab
+                  className={`px-4 py-1.5 text-[10px] font-mono border-r border-white/5 transition-colors cursor-pointer flex items-center gap-1.5 ${activeTab === tab
                     ? 'bg-[#08080a] text-white border-b-2 border-b-[#a5b4fc]'
                     : 'text-[#71717a] hover:text-[#a1a1aa] bg-black/10'
                     }`}
@@ -173,7 +183,7 @@ export default function About() {
             </div>
 
             {/* Console Output Workspace */}
-            <div className="p-5 h-44 overflow-y-auto space-y-1.5 text-[#a1a1aa] bg-black/20 no-scrollbar">
+            <div className="p-3.5 h-36 md:h-32 lg:h-36 overflow-y-auto space-y-1.5 text-[#a1a1aa] bg-black/20 no-scrollbar">
               <AnimatePresence mode="wait">
                 {activeTab === 'identity.sh' && (
                   <motion.div
