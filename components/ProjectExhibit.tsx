@@ -26,7 +26,7 @@ export const EXHIBIT_META: Record<string, ExhibitMeta> = {
   melad: {
     discipline: 'E-Commerce / Publishing',
     role: 'Full-Stack Developer',
-    glow: 'rgba(165, 180, 252, 0.14)',
+    glow: 'rgba(20, 184, 166, 0.13)',
   },
   bona: {
     discipline: 'Nonprofit / Outreach',
@@ -47,16 +47,6 @@ export const EXHIBIT_META: Record<string, ExhibitMeta> = {
     discipline: 'Academic / ML Systems',
     role: 'Frontend & ML Engineer',
     glow: 'rgba(129, 140, 248, 0.15)',
-  },
-  irs: {
-    discipline: 'Search / Information Retrieval',
-    role: 'System Developer',
-    glow: 'rgba(165, 180, 252, 0.14)',
-  },
-  attendance: {
-    discipline: 'Education / Operations',
-    role: 'Frontend Developer',
-    glow: 'rgba(45, 212, 191, 0.11)',
   },
 };
 
@@ -90,24 +80,25 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
 
   const visualBlock = (aspectClass: string) => (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className="group relative"
     >
-      {/* Restrained per-exhibit ambient glow */}
+
       <div
         className="pointer-events-none absolute -inset-4 rounded-sm blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
         style={{ background: `radial-gradient(circle at center, ${meta.glow}, transparent 70%)` }}
       />
 
       <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#08080a] border border-white/10 group-hover:border-[#a5b4fc]/40 transition-colors duration-500`}>
-        <Link href={`/projects/${project.id}`} className="block relative w-full h-full">
+        <Link href={`/projects/${project.id}`} className="absolute inset-0 block">
           <Image
             src={project.image}
             alt={project.title}
             fill
+            unoptimized
             priority={index === 0}
             sizes="(max-width: 1024px) 100vw, 60vw"
             className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
@@ -208,7 +199,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 sm:mb-10"
         >
@@ -242,7 +233,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 space-y-6 lg:pt-2"
           >
@@ -267,13 +258,13 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
       <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-start-2 lg:col-span-6">
-            {visualBlock('aspect-[4/3] sm:aspect-[5/4]')}
+            {visualBlock('aspect-[16/10]')}
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 space-y-6"
           >
@@ -318,14 +309,14 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Visual Showcase */}
         <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-          {visualBlock(isReversed ? 'aspect-[4/3] sm:aspect-[5/4]' : 'aspect-[4/3] sm:aspect-[16/11]')}
+          {visualBlock('aspect-[16/10]')}
         </div>
 
         {/* Editorial Details */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className={`lg:col-span-5 space-y-6 ${isReversed ? 'lg:order-1 lg:pt-4' : 'lg:order-2 lg:pt-6'}`}
         >

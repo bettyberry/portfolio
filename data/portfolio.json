@@ -13,7 +13,7 @@
       "title": "Melad — Manuscript E-Commerce Platform",
       "description": "Full-stack manuscript e-commerce website built to browse, discover, and sell manuscripts with a seamless end-to-end purchasing experience.",
       "longDescription": "Designed and developed end-to-end manuscript catalog browsing, product views, and purchasing workflows backed by secure RESTful APIs.",
-      "image": "/projects/melad.jpg",
+      "image": "/projects/melad.png",
       "tags": ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
       "liveUrl": "",
       "githubUrl": ""
@@ -55,26 +55,6 @@
       "longDescription": "Developed responsive user interfaces alongside an ML recommendation engine that connects university researchers by expertise, research interests, and published work.",
       "image": "/projects/collab-research.png",
       "tags": ["Frontend", "ML Engineer", "Next.js", "AI", "Recommendation System"],
-      "liveUrl": "",
-      "githubUrl": ""
-    },
-    {
-      "id": "irs",
-      "title": "Information Retrieval System",
-      "description": "Designed and developed an information retrieval system that improved search performance by 30% through optimized indexing and query processing techniques.",
-      "longDescription": "Built a responsive frontend that enhanced search usability and overall user experience.",
-      "image": "/projects/irs.png",
-      "tags": ["Next.js", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Search"],
-      "liveUrl": "",
-      "githubUrl": ""
-    },
-    {
-      "id": "attendance",
-      "title": "Student & Teacher Attendance Management System",
-      "description": "Developed a web-based attendance management system using Next.js and Tailwind CSS, integrating ID card scanning for real-time attendance tracking and automated teacher reporting.",
-      "longDescription": "",
-      "image": "/projects/attendance.png",
-      "tags": ["Next.js", "Tailwind CSS", "ID Card Scanning"],
       "liveUrl": "",
       "githubUrl": ""
     }

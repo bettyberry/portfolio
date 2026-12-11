@@ -90,6 +90,7 @@ export const ProjectLightbox = ({
               src={project.image}
               alt={project.title}
               fill
+              unoptimized
               sizes="(max-width: 1024px) 100vw, 900px"
               className="object-contain"
             />

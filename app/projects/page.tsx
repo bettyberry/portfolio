@@ -12,7 +12,7 @@ type DisciplineFilter = 'all' | 'fullstack' | 'ai' | 'impact';
 const FILTERS: { key: DisciplineFilter; label: string }[] = [
   { key: 'all', label: 'All Exhibits' },
   { key: 'fullstack', label: 'Full-Stack' },
-  { key: 'ai', label: 'AI & Search' },
+  { key: 'ai', label: 'AI & ML' },
   { key: 'impact', label: 'Impact & Care' },
 ];
 

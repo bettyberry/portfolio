@@ -77,6 +77,7 @@ export default function ProjectDetail() {
                   src={project.image}
                   alt={project.title}
                   fill
+                  unoptimized
                   priority
                   sizes="(max-width: 1024px) 100vw, 66vw"
                   className="object-cover object-center"
