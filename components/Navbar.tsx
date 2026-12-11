@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -36,10 +37,18 @@ export const Navbar = () => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-4 sm:py-5">
+      <div className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-3.5 sm:py-4">
         {/* Brand logo */}
-        <Link href="/" className="text-lg font-heading font-bold tracking-widest text-white hover:opacity-80 transition-opacity shrink-0">
-          BT
+        <Link href="/" className="flex items-center shrink-0 hover:brightness-110 transition-all" aria-label="Betelhem Tekle Home">
+          <Image
+            src="/logo.png"
+            alt="BT Logo"
+            width={56}
+            height={56}
+            priority
+            unoptimized
+            className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain contrast-125 brightness-105 mix-blend-screen"
+          />
         </Link>
 
         {/* Center Navigation Links */}
