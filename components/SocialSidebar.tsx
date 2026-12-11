@@ -32,26 +32,26 @@ const icons = [
 ];
 
 /**
- * Vertical social pill — sits on the right inner edge of the portrait card,
- * vertically centred. Tooltips appear to the left so they never overflow the viewport.
+ * Social bar — renders as a centered horizontal pill on mobile (< md)
+ * and a fixed vertical pill on the right edge on tablet/desktop (md+).
  */
 export const SocialSidebar = () => (
   <motion.div
-    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1 px-2 py-3 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 shadow-xl"
+    className="relative z-30 mx-auto mt-8 w-fit flex flex-row items-center gap-1.5 px-3 py-2 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10 shadow-xl md:mt-0 md:mx-0 md:fixed md:right-4 md:top-1/2 md:-translate-y-1/2 md:flex-col md:gap-1 md:px-2 md:py-3"
     initial={{ opacity: 0, x: 16 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ delay: 0.9, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
   >
-    {/* "Connect" rotated label at the top */}
+    {/* "Connect" rotated label on desktop */}
     <span
-      className="mb-1 text-[7px] tracking-[0.25em] uppercase font-heading text-white/20 select-none"
+      className="hidden md:block mb-1 text-[7px] tracking-[0.25em] uppercase font-heading text-white/20 select-none"
       style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
     >
       Connect
     </span>
 
     {/* Divider */}
-    <span className="w-px h-4 bg-white/10 mb-1" />
+    <span className="hidden md:block w-px h-4 bg-white/10 mb-1" />
 
     {icons.map((item, i) => (
       <motion.a
@@ -69,8 +69,8 @@ export const SocialSidebar = () => (
       >
         {item.icon}
 
-        {/* Tooltip — appears to the left */}
-        <span className="pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/90 border border-white/10 text-[9px] tracking-widest uppercase font-heading text-white py-1 px-2 rounded-sm whitespace-nowrap z-50">
+        {/* Tooltip — appears to the left on desktop */}
+        <span className="hidden md:block pointer-events-none absolute right-full mr-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/90 border border-white/10 text-[9px] tracking-widest uppercase font-heading text-white py-1 px-2 rounded-sm whitespace-nowrap z-50">
           {item.label}
         </span>
       </motion.a>

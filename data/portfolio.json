@@ -9,6 +9,56 @@
   },
   "projects": [
     {
+      "id": "melad",
+      "title": "Melad — Manuscript E-Commerce Platform",
+      "description": "Full-stack manuscript e-commerce website built to browse, discover, and sell manuscripts with a seamless end-to-end purchasing experience.",
+      "longDescription": "Designed and developed end-to-end manuscript catalog browsing, product views, and purchasing workflows backed by secure RESTful APIs.",
+      "image": "/projects/melad.jpg",
+      "tags": ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "bona",
+      "title": "Bona — NGO Website",
+      "description": "Professional website built for an NGO to present its mission, community programs, impact stories, and supporter outreach.",
+      "longDescription": "Designed and built a clean, responsive web presence tailored for clear communication, accessibility, and stakeholder engagement.",
+      "image": "/projects/bona.jpg",
+      "tags": ["Next.js", "Tailwind CSS", "NGO", "Web Design"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "pms-pmdd",
+      "title": "PMS-PMDD Cycle & Emotional Well-Being App",
+      "description": "Cycle and emotional well-being application designed to help users track PMS/PMDD patterns, symptoms, and daily emotional health.",
+      "longDescription": "Created a calm, intuitive tracking experience centered on cycle awareness and emotional well-being insights.",
+      "image": "/projects/pms-pmdd.jpg",
+      "tags": ["React", "Next.js", "Well-Being", "UI/UX"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "emye",
+      "title": "Emye — Harassment Reporting & Survivor Support",
+      "description": "Contributed to a women's harassment reporting site and healing-first application built to support survivors of sexual violence.",
+      "longDescription": "Contributed to building a trauma-informed, healing-first reporting and support experience focused on safety, privacy, and care.",
+      "image": "/projects/emye.jpg",
+      "tags": ["Contribution", "Healing-First", "Safety", "Web App"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
+      "id": "collab-research",
+      "title": "CRPM — Collaboration Research Management Platform",
+      "description": "Contributed as Frontend Developer and ML Engineer for a university collaboration research management platform, building responsive interfaces and a researcher-matching recommendation system.",
+      "longDescription": "Developed responsive user interfaces alongside an ML recommendation engine that connects university researchers by expertise, research interests, and published work.",
+      "image": "/projects/collab-research.png",
+      "tags": ["Frontend", "ML Engineer", "Next.js", "AI", "Recommendation System"],
+      "liveUrl": "",
+      "githubUrl": ""
+    },
+    {
       "id": "irs",
       "title": "Information Retrieval System",
       "description": "Designed and developed an information retrieval system that improved search performance by 30% through optimized indexing and query processing techniques.",
@@ -25,16 +75,6 @@
       "longDescription": "",
       "image": "/projects/attendance.png",
       "tags": ["Next.js", "Tailwind CSS", "ID Card Scanning"],
-      "liveUrl": "",
-      "githubUrl": ""
-    },
-    {
-      "id": "collab-research",
-      "title": "Collaborative Research Management Platform",
-      "description": "Served as Frontend Developer and Machine Learning Engineer, building responsive user interfaces while developing a recommendation system that matches researchers based on expertise, research interests, and published work.",
-      "longDescription": "",
-      "image": "/projects/collab-research.png",
-      "tags": ["React", "Next.js", "AI", "Recommendation System"],
       "liveUrl": "",
       "githubUrl": ""
     }

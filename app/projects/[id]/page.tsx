@@ -1,74 +1,160 @@
 "use client";
 
-import data from '@/data/portfolio.json';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SocialSidebar } from '@/components/SocialSidebar';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import data from '@/data/portfolio.json';
+import { SocialSidebar } from '@/components/SocialSidebar';
+import { EXHIBIT_META, type ExhibitionProject } from '@/components/ProjectExhibit';
 
-type Props = { params: { id: string } };
-
-export default function ProjectDetail({ params }: Props) {
-  const id = params.id;
-  const project = data.projects.find((p) => p.id === id);
+export default function ProjectDetail() {
+  const params = useParams<{ id: string }>();
+  const projects = data.projects as ExhibitionProject[];
+  const currentIndex = projects.findIndex((p) => p.id === params?.id);
+  const project = currentIndex >= 0 ? projects[currentIndex] : undefined;
 
   if (!project) {
     return (
-      <div className="min-h-screen flex items-center justify-center">Project not found.</div>
+      <section className="min-h-screen bg-[#050506] text-[#f4f4f5] dot-grid flex flex-col items-center justify-center gap-4 px-6">
+        <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#a5b4fc]">404 — ARCHIVE</span>
+        <h1 className="text-2xl font-heading font-bold text-white">Exhibit not found.</h1>
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#a5b4fc] hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Return to Exhibition</span>
+        </Link>
+      </section>
     );
   }
 
+  const plateNumber = String(currentIndex + 1).padStart(2, '0');
+  const meta = EXHIBIT_META[project.id] ?? {
+    discipline: 'Software Engineering',
+    role: 'Developer',
+    glow: 'rgba(165, 180, 252, 0.12)',
+  };
+
   return (
-    <section className="min-h-screen px-6 py-20 lg:px-28 bg-background text-foreground">
-      <SocialSidebar />
-      <div className="max-w-5xl mx-auto">
-        <motion.header initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <h2 className="text-3xl font-heading font-extrabold mb-1">{project.title}</h2>
-          <p className="text-muted-foreground">{project.tags.join(' • ')}</p>
-        </motion.header>
+    <section className="relative min-h-screen bg-[#050506] text-[#f4f4f5] dot-grid overflow-x-hidden pb-12 md:pb-0">
+      <div className="px-5 sm:px-10 md:pl-14 md:pr-20 lg:px-28 pt-24 sm:pt-28 pb-20">
+        <div className="max-w-5xl mx-auto">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase text-[#a1a1aa] hover:text-[#a5b4fc] transition-colors mb-10"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Exhibition</span>
+          </Link>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="md:col-span-2 space-y-6">
-            <div className="relative h-64 w-full rounded-xl overflow-hidden bg-surface/30 border border-border/20">
-              <Image src={project.image} alt={project.title} fill style={{ objectFit: 'cover' }} />
+          <motion.header
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="border-b border-white/10 pb-8 mb-10"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4">
+              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#a5b4fc]">
+                Plate {plateNumber} — {meta.discipline}
+              </span>
+              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#71717a]">
+                {meta.role}
+              </span>
             </div>
 
-            <div className="bg-surface/50 border border-border/30 rounded-xl p-6">
-              <h3 className="font-heading font-semibold text-lg mb-2">Overview</h3>
-              <p className="text-sm text-muted-foreground">{project.longDescription || project.description}</p>
-            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-white leading-[1.02]">
+              {project.title}
+            </h1>
+          </motion.header>
 
-            <div className="flex space-x-4">
-              <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                <button className="px-5 py-2 bg-primary text-primary-foreground rounded-sm font-heading text-sm">Live Demo</button>
-              </Link>
-              <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                <button className="px-5 py-2 border border-primary/30 text-primary rounded-sm font-heading text-sm">Repository</button>
-              </Link>
-            </div>
-          </div>
-
-          <aside className="md:col-span-1 space-y-4">
-            <div className="bg-surface/40 border border-border/20 rounded-xl p-5">
-              <h4 className="font-heading font-semibold text-sm text-muted-foreground">Key Features</h4>
-              <ul className="mt-3 text-sm text-muted-foreground list-disc list-inside space-y-2">
-                <li>High-performance architecture</li>
-                <li>Accessibility and responsive design</li>
-                <li>Optimized build and image delivery</li>
-              </ul>
-            </div>
-
-            <div className="bg-surface/40 border border-border/20 rounded-xl p-5">
-              <h4 className="font-heading font-semibold text-sm text-muted-foreground">Tech Stack</h4>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {project.tags.map((t) => (
-                  <span key={t} className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">{t}</span>
-                ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-8 space-y-8">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#08080a] border border-white/10">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover object-center"
+                />
               </div>
+
+              <div className="border-t border-white/10 pt-6 space-y-4">
+                <h2 className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#a5b4fc]">
+                  Overview
+                </h2>
+                <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed">
+                  {project.description}
+                </p>
+                {project.longDescription && (
+                  <p className="text-sm text-[#94a3b8] leading-relaxed border-l border-[#a5b4fc]/40 pl-4">
+                    {project.longDescription}
+                  </p>
+                )}
+              </div>
+
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="flex flex-wrap gap-4 border-t border-white/10 pt-6">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-sm font-heading font-bold text-xs tracking-widest uppercase hover:opacity-90 transition-opacity"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 border border-primary/30 text-primary rounded-sm font-heading font-bold text-xs tracking-widest uppercase hover:bg-primary/10 transition-colors"
+                    >
+                      <span>Repository</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-          </aside>
+
+            <aside className="lg:col-span-4 space-y-6 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+              <div>
+                <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#71717a] mb-2">
+                  Discipline
+                </h3>
+                <p className="font-heading text-sm text-white">{meta.discipline}</p>
+              </div>
+
+              <div className="border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#71717a] mb-2">
+                  Contribution
+                </h3>
+                <p className="font-heading text-sm text-white">{meta.role}</p>
+              </div>
+
+              <div className="border-t border-white/10 pt-5">
+                <h3 className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#71717a] mb-3">
+                  Technologies
+                </h3>
+                <ul className="space-y-1.5 font-mono text-xs text-[#a5b4fc]">
+                  {project.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
+      <SocialSidebar />
     </section>
   );
 }

@@ -64,17 +64,15 @@ export default function About() {
   };
 
   return (
-    <section className="relative min-h-screen w-full bg-[#050506] text-[#f4f4f5] overflow-x-hidden flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 pt-24 pb-10 md:pt-24 md:pb-6 dot-grid">
+    <section className="relative min-h-screen w-full bg-[#050506] text-[#f4f4f5] overflow-x-hidden flex flex-col justify-center px-5 sm:px-10 md:pl-14 md:pr-20 lg:px-24 pt-24 pb-10 md:pt-24 md:pb-8 dot-grid">
       {/* Background ambient radial highlights */}
       <div className="pointer-events-none absolute left-1/3 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#a5b4fc]/[0.02] blur-[150px] rounded-full" />
       <div className="pointer-events-none absolute right-1/4 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-purple-500/[0.015] blur-[120px] rounded-full" />
 
       {/* Outlined Watermark Title */}
-      <div className="select-none pointer-events-none absolute left-12 top-24 text-[9vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.012]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.7)" }}>
+      <div className="select-none pointer-events-none absolute left-5 sm:left-12 top-24 text-[9vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.012]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.7)" }}>
         BRAND
       </div>
-
-      <SocialSidebar />
 
       <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
 
@@ -263,6 +261,8 @@ export default function About() {
         </motion.div>
 
       </div>
+
+      <SocialSidebar />
     </section>
   );
 }

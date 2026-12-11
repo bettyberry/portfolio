@@ -8,12 +8,11 @@ export default function Skills() {
   const skills = data.skills as Record<string, string[]>;
 
   return (
-    <section className="min-h-screen px-8 py-24 lg:px-32 bg-background text-foreground">
-      <SocialSidebar />
+    <section className="min-h-screen px-5 sm:px-8 md:pl-12 md:pr-20 lg:px-32 pt-24 sm:pt-28 pb-20 bg-background text-foreground">
       <div className="max-w-6xl mx-auto">
         <motion.header initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <h2 className="text-4xl font-heading font-extrabold mb-2">Skills</h2>
-          <p className="text-muted-foreground">An opinionated, interactive showcase of technologies.</p>
+          <h2 className="text-3xl sm:text-4xl font-heading font-extrabold mb-2">Skills</h2>
+          <p className="text-sm sm:text-base text-muted-foreground">An opinionated, interactive showcase of technologies.</p>
         </motion.header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -37,6 +36,7 @@ export default function Skills() {
           ))}
         </div>
       </div>
+      <SocialSidebar />
     </section>
   );
 }

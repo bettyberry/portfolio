@@ -63,14 +63,14 @@ export default function Home() {
 
   return (
     <motion.section
-      className="relative w-full min-h-screen bg-[#050506] overflow-hidden flex flex-col justify-between"
+      className="relative w-full min-h-screen bg-[#050506] overflow-x-hidden flex flex-col justify-between pb-8 md:pb-0"
       variants={sectionVariants}
       initial="hidden"
       animate="visible"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen w-full">
         {/* Left Side: Content & Grid Background */}
-        <div className="relative flex flex-col justify-center px-8 sm:px-12 md:px-20 lg:px-24 py-32 md:py-0 dot-grid overflow-hidden border-r border-white/5 bg-[#08080a]">
+        <div className="relative flex flex-col justify-center px-5 sm:px-10 md:px-10 lg:px-16 xl:px-24 pt-28 pb-12 md:pt-24 md:pb-8 dot-grid overflow-hidden md:border-r border-white/5 bg-[#08080a]">
           {/* Watermark outlined background text */}
           <div className="select-none pointer-events-none absolute left-8 top-1/2 -translate-y-1/2 text-[12vw] font-heading font-extrabold text-transparent tracking-widest leading-none opacity-[0.02]" style={{ WebkitTextStroke: "1px rgba(255, 255, 255, 0.8)" }}>
             ENGINEER
@@ -99,7 +99,7 @@ export default function Home() {
 
             <motion.h1
               variants={textVariants}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-white leading-[0.9]"
+              className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-extrabold tracking-tight text-white leading-[0.95]"
             >
               BETELHEM <br className="hidden md:inline" />TEKLE
             </motion.h1>
@@ -141,12 +141,12 @@ export default function Home() {
 
         {/* Right Side: Portrait Image */}
         {/* overflow-visible: image clips itself; sidebar sits outside the card with space */}
-        <div className="relative w-full h-[50vh] md:h-screen bg-black flex items-center justify-center">
+        <div className="relative w-full min-h-[420px] h-[52vh] sm:h-[58vh] md:h-screen px-5 sm:px-10 md:pl-8 md:pr-20 lg:pl-12 lg:pr-24 pt-4 pb-4 md:pt-20 md:pb-6 bg-black flex items-center justify-center">
           <motion.div
             variants={imageVariants}
             initial="hidden"
             animate="visible"
-            className="relative w-full max-w-[480px] h-[74%] md:h-[80%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_28px_120px_rgba(0,0,0,0.25)]"
+            className="relative w-full max-w-[360px] sm:max-w-[420px] md:max-w-[440px] lg:max-w-[480px] h-[88%] md:h-[78%] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_28px_120px_rgba(0,0,0,0.25)]"
           >
             <Image
               src="/portrait.png"
@@ -160,11 +160,11 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
           </motion.div>
-
-          {/* Social bar — sibling of the portrait card, flush right with clear gap */}
-          <SocialSidebar />
         </div>
       </div>
+
+      {/* Social bar — centered row on mobile, fixed right pill on md+ */}
+      <SocialSidebar />
     </motion.section>
   );
 }

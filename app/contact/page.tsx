@@ -33,21 +33,21 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative w-full min-h-screen bg-[#050506] dot-grid overflow-hidden">
-      <div className="relative z-10 px-8 sm:px-12 md:px-20 lg:px-32 pt-28 pb-32">
+    <section className="relative w-full min-h-screen bg-[#050506] dot-grid overflow-x-hidden pb-10 md:pb-0">
+      <div className="relative z-10 px-5 sm:px-10 md:pl-14 md:pr-20 lg:px-32 pt-24 sm:pt-28 pb-16 sm:pb-32">
         <div className="max-w-6xl mx-auto">
 
           {/* ── Header ── */}
-          <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between border-b border-white/5 pb-16 mb-20 gap-8">
+          <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between border-b border-white/5 pb-10 sm:pb-16 mb-12 sm:mb-20 gap-6 sm:gap-8">
             <div className="flex flex-col">
-              <span className="text-gray-500 font-mono text-xs tracking-[0.2em] uppercase mb-6">
+              <span className="text-gray-500 font-mono text-xs tracking-[0.2em] uppercase mb-4 sm:mb-6">
                 /03 — CONTACT
               </span>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-white leading-[0.9]"
+                className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold tracking-tight text-white leading-[0.95]"
               >
                 Let's Work<br />Together
               </motion.h1>
@@ -58,12 +58,12 @@ export default function Contact() {
               transition={{ delay: 0.2, duration: 0.8 }}
               className="max-w-xs text-gray-400 text-sm leading-relaxed pb-1"
             >
-              Open to full-time roles, freelance projects, open-source collabs, and AI work. If you have an idea — let's talk.
+              Open to full-time roles, freelance projects, open-source collabs, and AI work. If you have an idea let's talk.
             </motion.p>
           </div>
 
           {/* ── Body: two columns ── */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-32">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 xl:gap-32">
 
             {/* Left — links + availability */}
             <motion.div
@@ -107,11 +107,11 @@ export default function Contact() {
                         href={m.href}
                         target={m.href.startsWith('http') ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between py-4 text-gray-400 hover:text-white transition-colors duration-200"
+                        className="group flex items-center justify-between gap-2 py-4 text-gray-400 hover:text-white transition-colors duration-200"
                       >
-                        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 w-20 shrink-0">{m.label}</span>
-                        <span className="text-sm font-heading flex-1 text-right group-hover:text-white transition-colors">{m.value}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 ml-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 w-16 sm:w-20 shrink-0">{m.label}</span>
+                        <span className="text-xs sm:text-sm font-heading flex-1 min-w-0 text-right break-all sm:break-normal group-hover:text-white transition-colors">{m.value}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 ml-1 sm:ml-3 opacity-70 sm:opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                       </a>
                     </motion.li>
                   ))}
