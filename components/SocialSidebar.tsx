@@ -58,8 +58,9 @@ export const SocialSidebar = () => (
         key={i}
         href={item.href}
         aria-label={item.label}
-        target="_blank"
-        rel="noopener noreferrer"
+        download={item.href.endsWith('.pdf') ? 'Betelhem_Tekle_CV.pdf' : undefined}
+        target={item.href.startsWith('http') ? '_blank' : undefined}
+        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
         className="group relative flex items-center justify-center w-8 h-8 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200"
         whileHover={{ scale: 1.15, x: -2 }}
         whileTap={{ scale: 0.95 }}

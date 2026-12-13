@@ -20,7 +20,7 @@ export const Footer = () => {
         <Link href="/" className="text-primary font-heading text-xl hover:underline">
           Betelhem Tekle
         </Link>
-        <a href="/resume.pdf" download className="text-foreground hover:text-primary transition-colors">
+        <a href="/Betelhem_Tekle_CV.pdf" download="Betelhem_Tekle_CV.pdf" className="text-foreground hover:text-primary transition-colors">
           CV
         </a>
         <a href="mailto:betelhem@example.com" className="text-foreground hover:text-primary transition-colors">

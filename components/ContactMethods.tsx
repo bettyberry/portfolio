@@ -7,7 +7,7 @@ const methods = [
   { label: 'LinkedIn', value: '/in/betelhem-tekle-0717b4248', href: 'https://www.linkedin.com/in/betelhem-tekle-0717b4248/' },
   { label: 'GitHub', value: '/bettyberry', href: 'https://github.com/bettyberry' },
   { label: 'Telegram', value: '@Z_Saintgebriel', href: 'https://t.me/Z_Saintgebriel' },
-  { label: 'Resume', value: 'Download', href: '/resume.pdf' },
+  { label: 'Resume', value: 'Download', href: '/Betelhem_Tekle_CV.pdf' },
 ];
 
 export const ContactMethods: React.FC = () => (
@@ -30,8 +30,9 @@ export const ContactMethods: React.FC = () => (
       >
         <a
           href={m.href}
+          download={m.href.endsWith('.pdf') ? 'Betelhem_Tekle_CV.pdf' : undefined}
           target={m.href.startsWith('http') ? '_blank' : undefined}
-          rel="noopener noreferrer"
+          rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
           className="inline-flex items-center space-x-2 text-lg font-heading text-gray-300 hover:text-white transition-colors"
         >
           <span>{m.label}:</span>

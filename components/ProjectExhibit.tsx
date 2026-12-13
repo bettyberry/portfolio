@@ -20,6 +20,8 @@ export type ExhibitMeta = {
   discipline: string;
   role: string;
   glow: string;
+  contain?: boolean;
+  frameBg?: string;
 };
 
 export const EXHIBIT_META: Record<string, ExhibitMeta> = {
@@ -46,7 +48,9 @@ export const EXHIBIT_META: Record<string, ExhibitMeta> = {
   'collab-research': {
     discipline: 'Academic / ML Systems',
     role: 'Frontend & ML Engineer',
-    glow: 'rgba(129, 140, 248, 0.15)',
+    glow: 'rgba(56, 189, 248, 0.14)',
+    contain: true,
+    frameBg: '#06193b',
   },
 };
 
@@ -92,7 +96,10 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
         style={{ background: `radial-gradient(circle at center, ${meta.glow}, transparent 70%)` }}
       />
 
-      <div className={`relative w-full ${aspectClass} overflow-hidden bg-[#08080a] border border-white/10 group-hover:border-[#a5b4fc]/40 transition-colors duration-500`}>
+      <div
+        className={`relative w-full ${aspectClass} overflow-hidden border border-white/10 group-hover:border-[#a5b4fc]/40 transition-colors duration-500`}
+        style={{ backgroundColor: meta.frameBg ?? '#08080a' }}
+      >
         <Link href={`/projects/${project.id}`} className="absolute inset-0 block">
           <Image
             src={project.image}
@@ -101,7 +108,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
             unoptimized
             priority={index === 0}
             sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+            className={`${meta.contain ? 'object-contain p-3 sm:p-5' : 'object-cover'} object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050506]/65 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
         </Link>

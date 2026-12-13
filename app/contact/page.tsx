@@ -10,7 +10,7 @@ const contactLinks = [
   { label: 'LinkedIn', value: '/in/betelhem-tekle', href: 'https://www.linkedin.com/in/betelhem-tekle-0717b4248/' },
   { label: 'GitHub', value: '/bettyberry', href: 'https://github.com/bettyberry' },
   { label: 'Telegram', value: '@Z_Saintgebriel', href: 'https://t.me/Z_Saintgebriel' },
-  { label: 'Resume', value: 'Download PDF', href: '/resume.pdf' },
+  { label: 'Resume', value: 'Download PDF', href: '/Betelhem_Tekle_CV.pdf' },
 ];
 
 export default function Contact() {
@@ -105,8 +105,9 @@ export default function Contact() {
                     >
                       <a
                         href={m.href}
+                        download={m.href.endsWith('.pdf') ? 'Betelhem_Tekle_CV.pdf' : undefined}
                         target={m.href.startsWith('http') ? '_blank' : undefined}
-                        rel="noopener noreferrer"
+                        rel={m.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                         className="group flex items-center justify-between gap-2 py-4 text-gray-400 hover:text-white transition-colors duration-200"
                       >
                         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-gray-500 w-16 sm:w-20 shrink-0">{m.label}</span>

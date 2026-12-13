@@ -127,8 +127,8 @@ export default function Home() {
               </Link>
               {/* Secondary CTA — intentionally smaller and quieter */}
               <motion.a
-                href="/resume.pdf"
-                download
+                href="/Betelhem_Tekle_CV.pdf"
+                download="Betelhem_Tekle_CV.pdf"
                 whileHover={{ scale: 1.03, borderColor: "rgba(255,255,255,0.55)" }}
                 whileTap={{ scale: 0.97 }}
                 className="px-5 py-2.5 border border-white/25 text-white/70 hover:text-white font-heading font-semibold text-[10px] tracking-widest rounded-sm transition-all duration-300 uppercase"

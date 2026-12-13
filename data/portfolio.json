@@ -53,7 +53,7 @@
       "title": "CRPM — Collaboration Research Management Platform",
       "description": "Contributed as Frontend Developer and ML Engineer for a university collaboration research management platform, building responsive interfaces and a researcher-matching recommendation system.",
       "longDescription": "Developed responsive user interfaces alongside an ML recommendation engine that connects university researchers by expertise, research interests, and published work.",
-      "image": "/projects/collab-research.png",
+      "image": "/projects/collab-research.jpg",
       "tags": ["Frontend", "ML Engineer", "Next.js", "AI", "Recommendation System"],
       "liveUrl": "",
       "githubUrl": ""

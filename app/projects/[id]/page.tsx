@@ -72,7 +72,10 @@ export default function ProjectDetail() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-8 space-y-8">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#08080a] border border-white/10">
+              <div
+                className="relative aspect-[4/3] w-full overflow-hidden border border-white/10"
+                style={{ backgroundColor: meta.frameBg ?? '#08080a' }}
+              >
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -80,7 +83,7 @@ export default function ProjectDetail() {
                   unoptimized
                   priority
                   sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover object-center"
+                  className={`${meta.contain ? 'object-contain p-4' : 'object-cover'} object-center`}
                 />
               </div>
 
