@@ -1,11 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
+import { ArrowUpRight, Award } from "lucide-react";
 import data from '@/data/portfolio.json';
 import { SocialSidebar } from '@/components/SocialSidebar';
 
 export default function Experience() {
   const experience = data.experience;
+  const certifications = data.certifications;
 
   return (
     <section className="relative w-full min-h-screen bg-[#050506] dot-grid overflow-x-hidden flex flex-col">
@@ -108,6 +111,87 @@ export default function Experience() {
                 </div>
               </motion.div>
             ))}
+          </div>
+
+          {/* Certifications & Achievements Subsection */}
+          <div className="border-t border-white/10 mt-20 sm:mt-28 lg:mt-32 pt-14 sm:pt-20">
+            <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between border-b border-white/5 pb-10 sm:pb-12 mb-12 sm:mb-16 gap-6">
+              <div className="flex flex-col">
+                <span className="text-[#a5b4fc] font-mono text-xs tracking-[0.2em] uppercase mb-4 sm:mb-6 inline-flex items-center gap-2">
+                  <Award className="w-3.5 h-3.5" />
+                  <span>/02B — HONORS & CREDENTIALS</span>
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-heading font-extrabold tracking-tight text-white leading-[0.98]">
+                  Certifications &amp; Hackathons
+                </h2>
+              </div>
+              <p className="max-w-xs text-gray-400 text-sm leading-relaxed">
+                Verified hackathon participation credentials and innovation recognitions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+              {certifications.map((cert, idx) => (
+                <motion.article
+                  key={cert.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="group flex flex-col border-b border-white/10 pb-8"
+                >
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${cert.title} certificate`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-[#08080a] border border-white/10 group-hover:border-[#a5b4fc]/50 transition-colors duration-300 mb-6"
+                  >
+                    <Image
+                      src={cert.image}
+                      alt={cert.title}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </a>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#a5b4fc]">
+                      {cert.badge}
+                    </span>
+                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-gray-500">
+                      {cert.date} · {cert.location}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-heading font-bold text-white tracking-tight mb-2 group-hover:text-[#a5b4fc] transition-colors">
+                    {cert.title}
+                  </h3>
+
+                  <p className="font-mono text-[11px] text-gray-500 mb-3">
+                    {cert.issuer}
+                  </p>
+
+                  <p className="text-sm text-gray-400 leading-relaxed mb-6 flex-1">
+                    {cert.description}
+                  </p>
+
+                  <div className="pt-2">
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-heading font-bold text-xs tracking-[0.2em] uppercase text-white hover:text-[#a5b4fc] transition-colors"
+                    >
+                      <span>View Certificate</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#a5b4fc] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

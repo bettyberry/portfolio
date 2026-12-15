@@ -12,8 +12,38 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: '**' }],
   },
-  // Experimental features can be added here if needed
-  // e.g., output: 'standalone',
+
+  async headers() {
+    return [
+      {
+        source: '/Betelhem_Tekle_CV.pdf',
+        headers: [
+          {
+            key: 'Content-Disposition',
+            value: 'attachment; filename="Betelhem_Tekle_CV.pdf"',
+          },
+          {
+            key: 'Content-Type',
+            value: 'application/pdf',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, must-revalidate',
+          },
+        ],
+      },
+    ];
+  },
+
+  async redirects() {
+    return [
+      {
+        source: '/resume.pdf',
+        destination: '/Betelhem_Tekle_CV.pdf',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -116,5 +116,29 @@
     "Backend": ["Node.js", "FastAPI", "NestJS", "GraphQL", "Python", "REST APIs"],
     "AI & ML": ["Sentence Transformers", "FAISS", "Gemini API", "RAG Pipelines", "PyTorch"],
     "DevOps & Cloud": ["Docker", "AWS", "Vercel", "CI/CD (GitHub Actions)", "PostgreSQL", "Redis"]
-  }
+  },
+  "certifications": [
+    {
+      "id": "bruh-enat-2026",
+      "title": "BRUH-Enat Women's Tech Innovation Hackathon 2026",
+      "badge": "CERTIFICATE OF PARTICIPATION",
+      "issuer": "BRUH-Enat · ALX Ethiopia · MInT · UN Women Ethiopia · Enat Bank",
+      "date": "DEC 5 & 12, 2026",
+      "location": "Addis Ababa, Ethiopia",
+      "description": "Recognized for active participation in building trauma-informed, survivor-centred ethical AI solutions addressing gender-based violence in Ethiopia.",
+      "image": "/certificates/bruh-enat-2026.jpg",
+      "credentialUrl": "https://drive.google.com/file/d/1hoG_ybHGFJ6FTVFPAxXU7onpPh8NmqJ0/view?usp=sharing"
+    },
+    {
+      "id": "cursor-hackathon",
+      "title": "Cursor AI Hackathon Ethiopia",
+      "badge": "CERTIFICATE OF PARTICIPATION",
+      "issuer": "Cursor · Ministry of Innovation and Technology (MInT) · Ethio telecom",
+      "date": "JULY 25–26",
+      "location": "Adwa Museum, Addis Ababa",
+      "description": "Awarded for participating in the Cursor AI Hackathon at Adwa Museum in partnership with the Ministry of Innovation and Technology and Ethio telecom.",
+      "image": "/certificates/cursor-hackathon.jpg",
+      "credentialUrl": "https://drive.google.com/file/d/1KHkUlke21EcyLX39tWZcNndwaFJkXTq-/view?usp=sharing"
+    }
+  ]
 }
