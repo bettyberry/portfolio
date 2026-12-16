@@ -8,26 +8,66 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 
 const navItems = [
-  { name: 'HOME', href: '/' },
-  { name: 'ABOUT', href: '/about' },
-  { name: 'PROJECTS', href: '/projects' },
-  { name: 'EXPERIENCE', href: '/experience' },
-  { name: 'CONTACT', href: '/contact' },
+  { name: 'HOME', href: '/#home', sectionId: 'home', route: '/' },
+  { name: 'ABOUT', href: '/#about', sectionId: 'about', route: '/about' },
+  { name: 'PROJECTS', href: '/#projects', sectionId: 'projects', route: '/projects' },
+  { name: 'EXPERIENCE', href: '/#experience', sectionId: 'experience', route: '/experience' },
+  { name: 'CONTACT', href: '/#contact', sectionId: 'contact', route: '/contact' },
 ];
 
 export const Navbar = () => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
 
   // Close mobile drawer when route changes
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Determine the active nav item (exact match for /, prefix match for others)
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname.startsWith(href);
+  // Scroll-spy for the single-page sections on `/`
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const sectionIds = navItems.map((item) => item.sectionId);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) {
+          // Pick the section closest to the top of the viewport
+          visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const handleNavClick = (e: React.MouseEvent, sectionId: string) => {
+    setMobileOpen(false);
+    if (pathname === '/') {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        e.preventDefault();
+        setActiveSection(sectionId);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const isActive = (item: (typeof navItems)[number]) => {
+    if (pathname === '/') return activeSection === item.sectionId;
+    if (item.route === '/') return false;
+    return pathname.startsWith(item.route);
   };
 
   return (
@@ -39,7 +79,12 @@ export const Navbar = () => {
     >
       <div className="flex items-center justify-between px-5 sm:px-8 lg:px-12 py-3.5 sm:py-4">
         {/* Brand logo */}
-        <Link href="/" className="flex items-center shrink-0 hover:brightness-110 transition-all" aria-label="Betelhem Tekle Home">
+        <Link
+          href="/#home"
+          onClick={(e) => handleNavClick(e, 'home')}
+          className="flex items-center shrink-0 hover:brightness-110 transition-all"
+          aria-label="Betelhem Tekle Home"
+        >
           <Image
             src="/logo.png"
             alt="BT Logo"
@@ -54,11 +99,12 @@ export const Navbar = () => {
         {/* Center Navigation Links */}
         <ul className="hidden md:flex md:space-x-6 lg:space-x-10 text-xs font-heading font-medium tracking-widest text-[#a1a1aa]">
           {navItems.map((item) => {
-            const active = isActive(item.href);
+            const active = isActive(item);
             return (
               <li key={item.name} className="relative">
                 <Link
                   href={item.href}
+                  onClick={(e) => handleNavClick(e, item.sectionId)}
                   className={`relative block py-1 transition-colors duration-300 ${
                     active ? 'text-white' : 'hover:text-white/80'
                   }`}
@@ -81,11 +127,11 @@ export const Navbar = () => {
 
         {/* Right Actions */}
         <div className="flex items-center gap-3 sm:gap-5">
-          <Link href="/contact">
+          <Link href="/#contact" onClick={(e) => handleNavClick(e, 'contact')}>
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="px-4 sm:px-6 py-2 sm:py-2.5 bg-primary text-primary-foreground font-heading font-bold text-[11px] sm:text-xs tracking-widest rounded-sm hover:opacity-90 transition-opacity duration-300 whitespace-nowrap"
+              className="px-4 sm:px-6 py-2 sm:py-2.5 bg-primary text-primary-foreground font-heading font-bold text-[11px] sm:text-xs tracking-widest rounded-sm hover:opacity-90 transition-opacity duration-300 whitespace-nowrap cursor-pointer"
             >
               LET&apos;S TALK
             </motion.button>
@@ -116,12 +162,12 @@ export const Navbar = () => {
           >
             <ul className="flex flex-col px-5 py-4 space-y-1">
               {navItems.map((item) => {
-                const active = isActive(item.href);
+                const active = isActive(item);
                 return (
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => handleNavClick(e, item.sectionId)}
                       className={`flex items-center justify-between py-3 px-3 rounded-md text-xs font-heading font-semibold tracking-widest transition-colors ${
                         active
                           ? 'bg-primary/10 text-primary'

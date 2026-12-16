@@ -201,7 +201,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
 
   if (variant === 'broadsheet') {
     return (
-      <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20">
+      <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20 scroll-mt-24">
         {/* Broadsheet Top Title Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -262,7 +262,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
 
   if (variant === 'offset') {
     return (
-      <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20">
+      <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20 scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-start-2 lg:col-span-6">
             {visualBlock('aspect-[16/10]')}
@@ -312,7 +312,7 @@ export const ProjectExhibit = ({ project, index, onPreview }: ProjectExhibitProp
   const isReversed = variant === 'reversed';
 
   return (
-    <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20">
+    <article id={`exhibit-${project.id}`} className="border-t border-white/10 pt-12 sm:pt-16 lg:pt-20 scroll-mt-24">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Visual Showcase */}
         <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
